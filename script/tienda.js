@@ -1,0 +1,35 @@
+
+const API_URL = 'https://fakestoreapi.com/products';
+
+let productosGlobales = [];
+
+fetch(API_URL)
+    .then(response => response.json())
+    .then(data => {
+        productosGlobales = data
+        dibujarProductos(productosGlobales);
+    })
+
+
+
+    function crearCardProducto(producto) {
+        const titulo = producto.title.substring(0, 20) + '...';
+        return `
+        <div class="producto">
+         <img src="${producto.image}" alt="${producto.title}">
+         <div class="producto-descripcion">
+            <span>${producto.category}</span>
+            <h5>${titulo}</h5>
+            <h4>$${producto.price.toFixed(2)}</h4>
+         </div>
+         <a id="btn-ver-${producto.id}" class="ver-descripcion">Ver descripción</a>
+         <a id="btn-agregar-${producto.id}" class="carrito"><i class="fal fa-shopping-cart"></i> Agregar</a>
+        </div>
+        `;
+    }
+
+
+function dibujarProductos(productos) {
+    const contenedor = document.querySelector('.productos-container');
+    contenedor.innerHTML = productos.map(p => crearCardProducto(p)).join("");
+}

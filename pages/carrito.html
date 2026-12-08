@@ -46,7 +46,7 @@
     <nav></nav>
 
     <main>
-      <section id="carrito" class="carrito">
+      <section id="cart" class="carrito">
             <table width="100%">
                 <thead>
                     <tr>
@@ -61,6 +61,38 @@
                 <tbody id="tabla_carrito">
                     <!-- Los productos del carrito se agregarán aquí dinámicamente -->
                 </tbody>
+        </section>
+
+
+        <section id="cart-add">
+            <div id="coupon">
+                <h3>Aplicar Cupón</h3>
+                <div class="coupon">
+                    <input type="text" placeholder="Ingresa tu cupón">
+                    <button class="normal">Aplicar</button>
+                </div>
+            </div>
+
+            <div id="subtotal">
+                <h3>Total del Carrito</h3>
+                <table>
+                    <tr>
+                        <td>Subtotal del carrito:</td>
+                        <td id="subtotal_carrito">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Envío:</td>
+                        <td id="envio_carrito">0.00</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total:</strong></td>
+                        <td id="total_carrito">0.00</td>
+                    </tr>
+                </table>
+                
+                <button class="normal">Finalizar Compra</button>
+            </div>
+                
         </section>
     
     </main>
