@@ -1,0 +1,140 @@
+#cart {
+    padding: 40px 80px;
+    overflow-x: auto;
+}
+
+#cart table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+#cart thead {
+    background-color: #6b5dbb;
+    color: white;
+}
+
+#cart th {
+    padding: 18px 12px;
+    font-size: 14px;
+}
+
+#cart td {
+    padding: 15px 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    color: #36353d;
+}
+
+#cart tbody tr:hover {
+    background-color: #f8f3ed;
+}
+
+#cart td img {
+    height: 80px;
+    width: 80px;
+    object-fit: contain;
+}
+
+#cart .remove-btn {
+    background: none;
+    border: none;
+    color: #e99a41;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+#cart .remove-btn:hover {
+    color: #6b5dbb;
+}
+
+#cart .cantidad-producto {
+    width: 60px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+
+
+
+#cart-add {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 30px 80px 60px;
+}
+
+#coupon,
+#subtotal {
+    background-color: #f8f3ed;
+    padding: 25px;
+    border-radius: 10px;
+    flex: 1;
+}
+
+#cart-add h3 {
+    color: #6b5dbb;
+    margin-bottom: 20px;
+}
+
+#coupon input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 65%;
+}
+
+#cart-add .normal {
+    background-color: #e99a41;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+#cart-add .normal:hover {
+    background-color: #6b5dbb;
+}
+
+#subtotal table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+#subtotal td {
+    padding: 12px 5px;
+    border-bottom: 1px solid #ddd;
+}
+
+#subtotal td:last-child {
+    text-align: right;
+}
+
+#subtotal tr:last-child {
+    color: #6b5dbb;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+
+
+@media (max-width: 700px) {
+    #cart {
+        padding: 25px 15px;
+    }
+
+    #cart-add {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    #coupon,
+    #subtotal {
+        width: 100%;
+    }
+}
