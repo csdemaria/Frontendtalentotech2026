@@ -56,8 +56,14 @@ function adjuntarEventos() {
 
 function agregarAlCarrito(producto) {
     let carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
-    carrito.push({
-        id: producto.id,
+    
+    const indiceExistente = carrito.findIndex(item => item.id === producto.id);
+    
+    if (indiceExistente !== -1) {
+        carrito[indiceExistente].cantidad++;
+    } else {
+        carrito.push({
+            id: producto.id,
         title: producto.title,
         price: producto.price,
         image: producto.image,
@@ -67,4 +73,27 @@ function agregarAlCarrito(producto) {
     localStorage.setItem('carritoDeCompras', JSON.stringify(carrito));
     
     alert(`Producto "${producto.title}" agregado al carrito.`);
+}}
+
+
+function abrirModal(producto) {
+    document.getElementById('modalImagen').src = producto.image;
+    document.getElementById('modalImagen').alt = producto.title;
+    document.getElementById('modalTitulo').textContent = producto.title;
+    document.getElementById('modalDescripcion').textContent = producto.description;
+    document.getElementById('modalPrecio').textContent = `$${producto.price.toFixed(2)}`;
+    document.getElementById('overlayModal').classList.add('visible');
 }
+
+function cerrarModal() {
+    document.getElementById('overlayModal').classList.remove('visible');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('btnCerrarModal').addEventListener('click', cerrarModal);  
+    document.getElementById('overlayModal').addEventListener('click', (e) => {  
+        if (e.target === document.getElementById('overlayModal')) {
+            cerrarModal();
+        }
+    });
+})

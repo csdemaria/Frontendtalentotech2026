@@ -2,4 +2,6 @@ README
 
 Sitio web realizado en el marco del curso Frontend de Talento Tech.
 
-En esta instancia la Pre entrega presenta la estructura frontend de un sitio de ecommerce realizado con HTML y CSS.
+La Pre entrega presenta la estructura frontend de un sitio de ecommerce realizado con HTML y CSS.
+
+La entrega final añade una tienda falsa obteniendo la información de una API ya armada con la información de los productos, donde se pueden añadir productos al carrito.
