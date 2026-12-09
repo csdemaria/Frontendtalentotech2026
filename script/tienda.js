@@ -8,6 +8,7 @@ fetch(API_URL)
     .then(data => {
         productosGlobales = data
         dibujarProductos(productosGlobales);
+        adjuntarEventos();
     })
 
 
@@ -69,11 +70,12 @@ function agregarAlCarrito(producto) {
         image: producto.image,
         cantidad: 1
     });
+    }
     
     localStorage.setItem('carritoDeCompras', JSON.stringify(carrito));
     
     alert(`Producto "${producto.title}" agregado al carrito.`);
-}}
+}
 
 
 function abrirModal(producto) {
