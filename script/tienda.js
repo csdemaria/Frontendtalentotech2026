@@ -12,7 +12,7 @@ fetch(API_URL)
 
 
 
-    function crearCardProducto(producto) {
+     function crearCardProducto(producto) {
         const titulo = producto.title.substring(0, 20) + '...';
         return `
         <div class="producto">
@@ -32,4 +32,39 @@ fetch(API_URL)
 function dibujarProductos(productos) {
     const contenedor = document.querySelector('.productos-container');
     contenedor.innerHTML = productos.map(p => crearCardProducto(p)).join("");
+}
+
+
+function adjuntarEventos() {
+    productosGlobales.forEach(producto => {
+        const boton = document.getElementById(`btn-agregar-${producto.id}`);
+        if(boton) {
+            boton.addEventListener('click', () => {
+                agregarAlCarrito(producto);
+            });
+        }
+        const btnVer = document.getElementById(`btn-ver-${producto.id}`);
+        if(btnVer) {
+            btnVer.addEventListener('click', () => {
+                abrirModal(producto);
+            });
+        }
+        })
+}
+
+
+
+function agregarAlCarrito(producto) {
+    let carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
+    carrito.push({
+        id: producto.id,
+        title: producto.title,
+        price: producto.price,
+        image: producto.image,
+        cantidad: 1
+    });
+    
+    localStorage.setItem('carritoDeCompras', JSON.stringify(carrito));
+    
+    alert(`Producto "${producto.title}" agregado al carrito.`);
 }
