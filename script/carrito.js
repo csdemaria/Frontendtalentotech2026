@@ -1,5 +1,25 @@
-document.addEventListener('DOMContentLoaded', () => cargarProductosCarrito());
+document.addEventListener('DOMContentLoaded', () => {
+    cargarProductosCarrito();
 
+    const tabla = document.querySelector('#tabla_carrito');
+
+    tabla.addEventListener('click', (e) => {
+        const boton = e.target.closest('.remove-btn');
+
+        if (boton) {
+            const id = Number(boton.dataset.id);
+
+            let carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
+
+            carrito = carrito.filter(producto => producto.id !== id);
+
+            localStorage.setItem('carritoDeCompras', JSON.stringify(carrito));
+
+            tabla.innerHTML = '';
+            cargarProductosCarrito();
+        }
+    });
+});
 
 function cargarProductosCarrito(){
     const carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
@@ -34,7 +54,7 @@ function creaFilaProducto(producto){
         <tr>
             <td>
                 <button class="remove-btn" data-id="${producto.id}">
-                    <i class="far fa-times-circle"></i>
+                    x
                 </button>
             </td>
             <td>
@@ -52,5 +72,8 @@ function creaFilaProducto(producto){
 
 
 function actualizarTotal(subtotal){
+    document.querySelector('#subtotal_carrito').textContent = `$${subtotal.toFixed(2)}`;
+    document.querySelector('#envio_carrito').textContent = `$0.00`;
+    document.querySelector('#total_carrito').textContent = `$${subtotal.toFixed(2)}`;
     
 }

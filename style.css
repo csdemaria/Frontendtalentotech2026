@@ -361,3 +361,30 @@ form {
     pointer-events: all;
 }
 
+
+/* PAGINAS NOSOTROS Y BLOG */
+
+main h2 {
+    color: #5645a3;
+    margin-bottom: 20px;
+}
+
+main h3 {
+    color: #8f560d;
+    margin: 25px 0 10px;
+}
+
+main article {
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: #f8f3ed;
+    border-radius: 8px;
+}
+
+main article p {
+    line-height: 1.6;
+}
+
+main section p {
+    line-height: 1.6;
+}
