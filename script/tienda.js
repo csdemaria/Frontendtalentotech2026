@@ -57,23 +57,25 @@ function adjuntarEventos() {
 
 function agregarAlCarrito(producto) {
     let carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
-    
-    const indiceExistente = carrito.findIndex(item => item.id === producto.id);
-    
+
+    const indiceExistente = carrito.findIndex(
+        item => item.id === producto.id
+    );
+
     if (indiceExistente !== -1) {
         carrito[indiceExistente].cantidad++;
     } else {
         carrito.push({
             id: producto.id,
-        title: producto.title,
-        price: producto.price,
-        image: producto.image,
-        cantidad: 1
-    });
+            title: producto.title,
+            price: producto.price,
+            image: producto.image,
+            cantidad: 1
+        });
     }
-    
+
     localStorage.setItem('carritoDeCompras', JSON.stringify(carrito));
-    
+
     alert(`Producto "${producto.title}" agregado al carrito.`);
 }
 
